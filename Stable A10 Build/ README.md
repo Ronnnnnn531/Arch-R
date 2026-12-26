@@ -75,5 +75,6 @@ GOOD TO KNOW & HARDWARE NOTES
 • System Updates (OTA): If a major system update in Settings > System > Updates ever resets your boot config, copy the included baseline extlinux.conf file back into the /extlinux/ folder on your SD card.
 • PortMaster Updates: If PortMaster updates itself online and stops launching or displaying properly, reboot your handheld once—the startup script will automatically restore the working Arch R compatibility file.
 • Games That Require an Analog Stick: Because the A10 Mini V2 has no thumbstick, PortMaster games that force left-stick movement (such as some GameMaker titles like Dijeweled Remastered) won't respond to the D-Pad out of the box. You can fix those individual games by editing their .gptk control file to map the D-Pad to the left stick (for example: up = left_analog_up). Standard D-Pad games (like Apotris, My Sudoku, and PyxelJack) work right away.
+• Faster Game Switching: Turn off animations/transitions in Settings > Appearance for snappier menu and launch response.
 • Device Compatibility: Built and tested specifically for the A10 Mini V2 (640×480 screen). It will likely not work on the A10 Mini V4 (which uses a 720×540 screen).
 ```[cite: 1, 2, 3]
