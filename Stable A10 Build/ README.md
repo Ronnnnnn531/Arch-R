@@ -67,20 +67,11 @@ GOOD TO KNOW & HARDWARE NOTES
 • Wi-Fi Router Tips: The A10 Mini V2 uses a 2.4GHz-only Wi-Fi chip. If you still see drops after running the post-install script and rebooting, make sure you're connecting to a 2.4GHz network using standard WPA2 security (older chips often struggle with 5GHz or WPA3-only networks).
 • Boot Time Expectation: Expect roughly 19–20 seconds from power-on to the frontend on this port.
 • Linux Storage Partition Visibility: Files under /storage/.config/ (such as autostart.sh and rtl8188fu.conf) live on the Linux storage partition and will not show up in Windows File Explorer on the boot/ROM drive letters.
-• Fixing Duplicate or Mislabeled Games in Your Library (gamelist.xml):
-  - Duplicate File Formats: If a game shows up twice, check the system's ROM folder on your PC to make sure you don't have both a .chd and a .bin/.cue copy of the same game. Delete the larger .bin/.cue files to keep the smaller .chd version.
-  - Mislabeled Titles from Scrapers: Sometimes artwork scrapers accidentally give two different games the exact same display name (for example, naming Alundra "Alundra 2", or naming a Bonus Disc the exact same title as the main game). To fix this, open the system's gamelist.xml file on your PC in a text editor (like Notepad or Notepad++), find the <path> for the mislabeled file, edit the <name> tag right below it to the correct title, and save.
-  - Refreshing Cached Lists: If you edit gamelist.xml or delete duplicate ROMs on your PC and the old entries still show up on screen, either delete/rename gamelist.xml so Arch R rescans the folder fresh, or trigger a game list rescan from your launcher menu.
-  - 
+• Fixing Duplicate or Mislabeled Games in Your Library (gamelist.xml): Duplicate File Formats: If a game shows up twice, check the system's ROM folder on your PC to make sure you don't have both a .chd and a .bin/.cue copy of the same game. Delete the larger .bin/.cue files to keep the smaller .chd version. Mislabeled Titles from Scrapers: Sometimes artwork scrapers accidentally give two different games the exact same display name (for example, naming Alundra "Alundra 2", or naming a Bonus Disc the exact same title as the main game). To fix this, open the system's gamelist.xml file on your PC in a text editor (like Notepad or Notepad++), find the <path> for the mislabeled file, edit the <name> tag right below it to the correct title, and save. Refreshing Cached Lists: If you edit gamelist.xml or delete duplicate ROMs on your PC and the old entries still show up on screen, either delete/rename gamelist.xml so Arch R rescans the folder fresh, or trigger a game list rescan from your launcher menu.
 • Copying Pre-Made Multi-Disc Sets (e.g., Tiny Best Set: GO): Packs with pre-made .m3u playlists store their disc files inside a hidden .multi-disc folder. On Windows, make sure "Hidden items" is enabled in File Explorer's View tab before copying your game folders so the hidden disc folders transfer over with your .m3u files.
-
 • System Updates (OTA): If a major system update in Settings > System > Updates ever resets your boot config, copy the included baseline extlinux.conf file back into the /extlinux/ folder on your SD card.
-
 • PortMaster Updates: If PortMaster updates itself online and stops launching or displaying properly, reboot your handheld once—the startup script will automatically restore the working Arch R compatibility file.
-
 • Games That Require an Analog Stick: Because the A10 Mini V2 has no thumbstick, PortMaster games that force left-stick movement (such as some GameMaker titles like Dijeweled Remastered) won't respond to the D-Pad out of the box. You can fix those individual games by editing their .gptk control file to map the D-Pad to the left stick (for example: up = left_analog_up). Standard D-Pad games (like Apotris, My Sudoku, and PyxelJack) work right away.
-
 • Faster Game Switching: Turn off animations/transitions in Settings > Appearance for snappier menu and launch response.
-
 • Device Compatibility: Built and tested specifically for the A10 Mini V2 (640×480 screen). It will likely not work on the A10 Mini V4 (which uses a 720×540 screen).
 ```[cite: 1, 2, 3]
