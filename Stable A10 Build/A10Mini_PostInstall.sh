@@ -1,6 +1,6 @@
 #!/bin/bash
 
-mkdir -p /storage/.config
+mkdir -p /storage/.config /etc/modprobe.d
 
 # 1. Fix RetroArch D-Pad (b11-b14) & strip phantom analog axes
 cat << 'EOF' > /storage/.config/a10_ra_joypad.sh
@@ -29,7 +29,9 @@ chmod +x /storage/.config/a10_ra_joypad.sh
 /storage/.config/a10_ra_joypad.sh
 
 RA_CFG="/storage/.config/retroarch/retroarch.cfg"
-sed -i 's/^input_player1_analog_dpad_mode = .*/input_player1_analog_dpad_mode = "0"/' "$RA_CFG"
+if [ -f "$RA_CFG" ]; then
+    sed -i 's/^input_player1_analog_dpad_mode = .*/input_player1_analog_dpad_mode = "0"/' "$RA_CFG"
+fi
 
 touch /storage/.config/autostart.sh
 chmod +x /storage/.config/autostart.sh
@@ -98,7 +100,6 @@ if [ -d "/storage/roms/ports/PortMaster" ]; then
     cp -f "/storage/.config/mod_ArchR.txt.bak" "/storage/roms/ports/PortMaster/mod_ArchR.txt"
 fi
 
-# Restore clean copy on every boot via autostart.sh
 if ! grep -q "mod_ArchR.txt.bak" /storage/.config/autostart.sh; then
     cat << 'EOF' >> /storage/.config/autostart.sh
 if [ -f "/storage/.config/mod_ArchR.txt.bak" ] && [ -d "/storage/roms/ports/PortMaster" ]; then
@@ -107,11 +108,20 @@ fi
 EOF
 fi
 
-# 4. Disable RTL8188FTV Wi-Fi power saving to stop random disconnects
-mkdir -p /etc/modprobe.d
-cat << 'EOF' > /etc/modprobe.d/rtl8188fu.conf
+# 4. Persist RTL8188FTV Wi-Fi power-save disable across /etc resets
+cat << 'EOF' > /storage/.config/rtl8188fu.conf
 options rtl8188fu rtw_power_mgnt=0 rtw_enusbss=0
+options 8188fu rtw_power_mgnt=0 rtw_enusbss=0
 EOF
+cp -f /storage/.config/rtl8188fu.conf /etc/modprobe.d/rtl8188fu.conf
 
+if ! grep -q "rtl8188fu.conf" /storage/.config/autostart.sh; then
+    cat << 'EOF' >> /storage/.config/autostart.sh
+if [ -f "/storage/.config/rtl8188fu.conf" ]; then
+    mkdir -p /etc/modprobe.d
+    cp -f "/storage/.config/rtl8188fu.conf" "/etc/modprobe.d/rtl8188fu.conf"
+fi
+EOF
+fi
 
 exit 0
